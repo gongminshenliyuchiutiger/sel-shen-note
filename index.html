@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>社會情緒學習SEL全面神解析系統</title>
+    
+    <!-- 引入手寫風 Google Fonts (Klee One & Mali) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Klee+One:wght@400;600&family=Mali:wght@400;600&display=swap" rel="stylesheet">
+    
+    <!-- 全面使用 Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --pink: #FFE4E1;
+            --blue: #E0F7FA;
+            --yellow: #FFF9C4;
+            --green: #E8F5E9;
+            --purple: #F3E5F5;
+            --text-dark: #4A4A4A;
+            --text-pen: #2C3E50;
+            --highlight: #FFB7B2;
+            --accent: #D81B60;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        /* 游標與方格紙背景 */
+        body {
+            font-family: 'Klee One', 'Mali', cursive, sans-serif;
+            color: var(--text-pen);
+            line-height: 1.8;
+            background-color: #FAFAFA;
+            background-image: 
+                linear-gradient(#E5E5E5 1px, transparent 1px),
+                linear-gradient(90deg, #E5E5E5 1px, transparent 1px);
+            background-size: 20px 20px;
+            cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" style="font-size:20px"><text y="18">✨</text></svg>'), auto;
+            overflow-x: hidden;
+        }
+
+        /* 頂部筆記本標題 */
+        header { text-align: center; padding: 60px 20px 40px; position: relative; }
+        .title-sticker {
+            display: inline-block; background: #fff; padding: 20px 30px;
+            border: 3px dashed var(--highlight); border-radius: 15px;
+            transform: rotate(-2deg); box-shadow: 4px 4px 0px rgba(255, 183, 178, 0.5);
+            transition: transform 0.3s; max-width: 100%;
+        }
+        .title-sticker:hover { transform: rotate(1deg) scale(1.02); }
+        header h1 { font-size: 2.2rem; font-weight: 600; color: #E07A5F; }
+        header p { font-size: 1.2rem; color: #8D99AE; margin-top: 10px; }
+
+        /* 講義內容區 */
+        .container { max-width: 900px; margin: 0 auto 60px; padding: 0 20px; }
+
+        /* 便利貼與碎紙片共用樣式 */
+        .note-card {
+            position: relative; padding: 40px; margin-bottom: 50px;
+            border-radius: 5px 25px 5px 25px; box-shadow: 3px 5px 15px rgba(0,0,0,0.08);
+            transition: transform 0.3s;
+        }
+        .note-card:hover { transform: translateY(-3px) rotate(0.5deg); }
+
+        /* 紙膠帶裝飾 */
+        .washi-tape {
+            position: absolute; top: -15px; left: 50%; transform: translateX(-50%) rotate(-3deg);
+            width: 130px; height: 35px; background-color: rgba(255, 182, 193, 0.6);
+            border-radius: 3px; box-shadow: 1px 1px 3px rgba(0,0,0,0.1); z-index: 10;
+        }
+        .tape-blue { background-color: rgba(173, 216, 230, 0.7); transform: translateX(-50%) rotate(2deg); }
+        .tape-yellow { background-color: rgba(255, 235, 153, 0.8); transform: translateX(-50%) rotate(-4deg); }
+        .tape-pattern { background: repeating-linear-gradient(45deg, #ffb7b2, #ffb7b2 10px, #ffdac1 10px, #ffdac1 20px); }
+        .tape-dot { background-image: radial-gradient(#fff 15%, transparent 16%); background-size: 10px 10px; background-color: #B2DFDB; transform: translateX(-50%) rotate(1deg); }
+
+        /* 不同顏色的便利貼 */
+        .post-pink { background-color: var(--pink); border-left: 5px solid #FFB7B2; }
+        .post-blue { background-color: var(--blue); border-left: 5px solid #81D4FA; transform: rotate(1deg); }
+        .post-yellow { background-color: var(--yellow); border-left: 5px solid #FFF176; transform: rotate(-1deg); }
+        .post-green { background-color: var(--green); border-left: 5px solid #A5D6A7; }
+        .post-purple { background-color: var(--purple); border-left: 5px solid #CE93D8; transform: rotate(0.5deg); }
+        .post-white { background-color: #FFF; border: 1px solid #E0E0E0; background-image: radial-gradient(#F5F5F5 1px, transparent 0); background-size: 15px 15px; }
+
+        .note-card h2 {
+            font-size: 1.7rem; color: var(--accent); margin-bottom: 20px;
+            border-bottom: 2px dashed var(--accent); padding-bottom: 10px;
+            display: flex; align-items: center; gap: 12px;
+        }
+        .note-card h3 {
+            font-size: 1.3rem; color: var(--text-pen); margin: 25px 0 10px 0;
+            display: inline-flex; align-items: center; gap: 10px;
+            background: rgba(255,255,255,0.5); padding: 5px 10px; border-radius: 10px;
+        }
+
+        /* 內容樣式 */
+        p { margin-bottom: 10px; font-size: 1.1rem; }
+        ul, ol { padding-left: 25px; margin-bottom: 15px; font-size: 1.1rem; }
+        li { margin-bottom: 10px; }
+        .highlight-text { color: var(--accent); font-weight: bold; }
+
+        /* 魔法螢光筆動畫 */
+        .magic-highlight {
+            background-image: linear-gradient(120deg, #FFE082 0%, #FFE082 100%);
+            background-repeat: no-repeat; background-size: 0% 40%;
+            background-position: 0 80%; font-weight: 600;
+            transition: background-size 1s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+        .magic-highlight.active { background-size: 100% 40%; }
+
+        .tag {
+            display: inline-block; background: #FFF; border: 1px dashed var(--highlight);
+            padding: 2px 12px; border-radius: 15px; font-size: 0.95rem; margin-right: 5px;
+            color: var(--accent); font-weight: 600; box-shadow: 1px 1px 0px rgba(0,0,0,0.05);
+        }
+
+        /* 打勾清單 */
+        .check-list { list-style: none; padding-left: 0; }
+        .check-list li {
+            cursor: pointer; transition: all 0.2s; display: flex;
+            align-items: flex-start; gap: 10px; padding: 5px; border-radius: 8px;
+        }
+        .check-list li:hover { background: rgba(255,255,255,0.6); }
+        .check-list li .check-icon { color: #FF8A80; font-size: 1.2rem; margin-top: 4px; }
+        .check-list li.checked { text-decoration: line-through; color: #9E9E9E; }
+        .check-list li.checked .check-icon::before { content: "\f004"; font-family: "Font Awesome 6 Free"; font-weight: 900; }
+
+        /* ================= 互動區塊樣式 ================= */
+        .interactive-box {
+            background: #fff; border: 2px solid #FFCDD2; border-radius: 15px;
+            padding: 20px; margin: 20px 0; text-align: center; box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+        .interactive-title { color: var(--accent); font-weight: bold; margin-bottom: 15px; font-size: 1.2rem; }
+
+        /* 1. 測驗題按鈕 */
+        .quiz-btn {
+            background: #FFF; border: 2px dashed #81D4FA; border-radius: 20px;
+            padding: 10px 20px; margin: 5px; font-family: inherit; font-size: 1rem;
+            cursor: pointer; transition: 0.3s; color: var(--text-pen); font-weight: bold;
+        }
+        .quiz-btn:hover { background: #E1F5FE; transform: scale(1.05); }
+        #quiz-result { margin-top: 15px; font-weight: bold; color: var(--accent); min-height: 30px; }
+
+        /* 2. 情緒電量計四象限 */
+        .mood-meter {
+            display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr;
+            gap: 10px; max-width: 300px; margin: 0 auto;
+        }
+        .mood-zone {
+            padding: 30px 10px; border-radius: 10px; cursor: pointer;
+            font-weight: bold; font-size: 1.1rem; transition: 0.3s;
+            display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px;
+        }
+        .mood-zone i { font-size: 1.5rem; }
+        .mood-red { background: #FFCDD2; color: #C62828; }
+        .mood-yellow { background: #FFF9C4; color: #F57F17; }
+        .mood-blue { background: #B3E5FC; color: #0277BD; }
+        .mood-green { background: #C8E6C9; color: #2E7D32; }
+        .mood-zone:hover { transform: scale(1.05); filter: brightness(0.95); }
+        #mood-desc { margin-top: 15px; font-weight: bold; background: #fff; padding: 10px; border-radius: 10px; border: 1px dashed #ccc; }
+
+        /* 3. 深呼吸圈圈 */
+        .breath-wrapper { height: 160px; display: flex; align-items: center; justify-content: center; position: relative; margin: 20px 0;}
+        .breath-circle {
+            width: 80px; height: 80px; background: linear-gradient(135deg, #A5D6A7, #81D4FA);
+            border-radius: 50%; display: flex; align-items: center; justify-content: center;
+            color: #fff; font-weight: bold; font-size: 1.5rem; text-align: center;
+            box-shadow: 0 0 20px rgba(129, 212, 250, 0.5); transition: all 0.5s;
+        }
+        .breath-text { position: absolute; font-size: 1.3rem; font-weight: bold; color: var(--accent); bottom: -30px; }
+        .btn-start-breath {
+            background: #81D4FA; border: none; padding: 10px 25px; border-radius: 30px;
+            color: #fff; font-weight: bold; font-size: 1.1rem; cursor: pointer; font-family: inherit; margin-top: 30px;
+            box-shadow: 0 4px 6px rgba(129, 212, 250, 0.4); transition: 0.3s;
+        }
+        .btn-start-breath:hover { background: #4FC3F7; transform: translateY(-2px); }
+
+        /* 4. 翻轉卡片 */
+        .cards-container { display: flex; gap: 15px; justify-content: center; flex-wrap: wrap; margin-top: 15px; }
+        .flip-card { background-color: transparent; width: 220px; height: 160px; perspective: 1000px; cursor: pointer; }
+        .flip-card-inner { position: relative; width: 100%; height: 100%; text-align: center; transition: transform 0.6s; transform-style: preserve-3d; }
+        .flip-card.flipped .flip-card-inner { transform: rotateY(180deg); }
+        .flip-card-front, .flip-card-back {
+            position: absolute; width: 100%; height: 100%; -webkit-backface-visibility: hidden; backface-visibility: hidden;
+            border-radius: 15px; display: flex; flex-direction: column; align-items: center; justify-content: center;
+            padding: 15px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); border: 2px dashed #E0E0E0;
+        }
+        .flip-card-front { background-color: #FFF; color: var(--text-pen); }
+        .flip-card-back { background-color: #FFE4E1; color: var(--accent); transform: rotateY(180deg); font-weight: bold; }
+        .flip-card-front i { font-size: 2rem; color: #BDBDBD; margin-bottom: 10px; }
+
+        /* ================= 吉祥物與特效 ================= */
+        #mascot-container { position: fixed; bottom: 30px; left: 30px; z-index: 9999; user-select: none; touch-action: none; }
+        #mascot { width: 120px; cursor: grab; transition: filter 0.3s; filter: drop-shadow(2px 4px 6px rgba(0,0,0,0.2)); }
+        #mascot:active { cursor: grabbing; }
+        #speech-bubble {
+            position: absolute; top: -65px; left: 40px; background: #FFF; border: 2px solid #FFB7B2;
+            padding: 10px 15px; border-radius: 20px; font-size: 0.9rem; font-weight: bold; color: #D81B60;
+            white-space: nowrap; opacity: 0; transform: scale(0.8); transition: all 0.3s; pointer-events: none;
+            box-shadow: 2px 2px 8px rgba(0,0,0,0.1); z-index: 10000;
+        }
+        #speech-bubble::after {
+            content: ''; position: absolute; bottom: -8px; left: 20px;
+            border-width: 8px 8px 0; border-style: solid; border-color: #FFB7B2 transparent transparent transparent;
+        }
+        #speech-bubble.show { opacity: 1; transform: scale(1); }
+        
+        @keyframes neonShake {
+            0%, 100% { transform: translate(0,0) rotate(-2deg); }
+            50% { transform: translate(-2px, -2px) rotate(2deg); }
+        }
+        #mascot:hover {
+            animation: neonShake 0.4s infinite;
+            filter: drop-shadow(0 0 10px #ff9e9e) drop-shadow(0 0 20px #81D4FA) drop-shadow(0 0 30px #FFF9C4);
+        }
+
+        .particle {
+            position: fixed; pointer-events: none; font-size: 1.5rem;
+            animation: floatUp 1s ease-out forwards; z-index: 10000;
+        }
+        @keyframes floatUp {
+            0% { transform: translateY(0) scale(1) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-60px) scale(1.5) rotate(45deg); opacity: 0; }
+        }
+
+        /* 頁尾區塊 */
+        footer {
+            text-align: center; padding: 40px 20px; margin-top: 20px;
+            font-size: 0.9rem; color: #8D99AE; border-top: 2px dashed #E0E0E0;
+        }
+        .social-link {
+            display: inline-flex; align-items: center; gap: 10px; color: var(--accent);
+            text-decoration: none; font-size: 1.2rem; margin-bottom: 15px; font-weight: 600;
+            background: #FFF; padding: 10px 25px; border-radius: 30px;
+            box-shadow: 2px 2px 0px rgba(216, 27, 96, 0.2); transition: all 0.3s;
+        }
+        .social-link:hover { transform: translateY(-2px); box-shadow: 4px 4px 0px rgba(216, 27, 96, 0.3); background: #FFE4E1; }
+
+        /* ================= 響應式設計 RWD ================= */
+        @media (max-width: 768px) {
+            header h1 { font-size: 1.8rem; }
+            .note-card { padding: 30px 20px; margin-bottom: 40px; transform: rotate(0) !important; }
+            .washi-tape { width: 100px; height: 25px; top: -10px; }
+            .mood-meter { max-width: 100%; }
+            .cards-container { flex-direction: column; align-items: center; }
+            .flip-card { width: 100%; max-width: 280px; }
+            #mascot { width: 90px; }
+            #mascot-container { left: 10px; bottom: 10px; }
+        }
+        @media (max-width: 480px) {
+            header h1 { font-size: 1.4rem; }
+            .title-sticker { padding: 15px; }
+            h2 { font-size: 1.3rem !important; }
+            h3 { font-size: 1.1rem !important; }
+            p, li { font-size: 1rem; }
+            .quiz-btn { width: 100%; margin: 5px 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 頂部標題 -->
+    <header>
+        <div class="title-sticker">
+            <h1><i class="fa-solid fa-book-open-reader"></i> 社會情緒學習SEL全面神解析系統</h1>
+            <p><i class="fa-solid fa-wand-magic-sparkles"></i> 從「認知」到「實踐」，充滿安全感與愛的魔法教室</p>
+        </div>
+    </header>
+
+    <!-- 主要講義內容 -->
+    <main class="container">
+        
+        <!-- 單元一 (粉色便利貼) -->
+        <section class="note-card post-pink">
+            <div class="washi-tape"></div>
+            <h2><i class="fa-solid fa-seedling"></i> Lesson 1. SEL 到底是什麼東東？</h2>
+            <p>在數位焦慮滿點的現代，這不只是一門課，它是讓我們每天都過得更幸福的「心靈抗體」！<i class="fa-solid fa-face-laugh-beam"></i></p>
+            
+            <h3><i class="fa-solid fa-user-astronaut"></i> 「人」與「仁」的轉化</h3>
+            <p>我們天生是具備生物本能的人類 (HUMAN)，但 SEL 幫助我們覺察自我，成為一個真正有愛心、能同理他人的人 (<span class="magic-highlight">HUMANE</span>)！</p>
+
+            <h3><i class="fa-solid fa-heart-pulse"></i> 老師先幸福，世界才可愛</h3>
+            <ul class="check-list">
+                <li><i class="fa-regular fa-heart check-icon"></i> <strong>幸福的源頭：</strong> <span class="magic-highlight">「老師先照顧好自己，學生才會感受到安全感」</span>。</li>
+                <li><i class="fa-regular fa-heart check-icon"></i> <strong>舊觀念 vs 魔法觀念：</strong><br>
+                    <i class="fa-solid fa-xmark" style="color:#d32f2f;"></i> 以前：覺得情緒是阻礙學習的壞東西。<br>
+                    <i class="fa-solid fa-check" style="color:#388e3c;"></i> 現在：<span class="magic-highlight">情緒是學習的引擎！</span> 先處理心情，再處理事情。
+                </li>
+            </ul>
+
+            <h3><i class="fa-solid fa-layer-group"></i> 馬斯洛的需求金字塔</h3>
+            <p>大腦在感到威脅時是無法學習的！自我實現之前，我們必須先滿足底層需求：</p>
+            <ul>
+                <li><i class="fa-solid fa-bread-slice" style="color:#F57F17;"></i> <strong>生理：</strong> 吃飽睡好最基本。</li>
+                <li><i class="fa-solid fa-shield-halved" style="color:#0288D1;"></i> <strong>安全：</strong> 覺得在班上就算犯錯也不會被嘲笑。</li>
+                <li><i class="fa-solid fa-handshake-angle" style="color:#D81B60;"></i> <strong>愛與歸屬：</strong> 覺得自己屬於這個班級，有愛與歸屬感。</li>
+                <li><i class="fa-solid fa-medal" style="color:#FBC02D;"></i> <strong>尊重：</strong> 被看見亮點，覺得「我很棒！」</li>
+            </ul>
+        </section>
+
+        <!-- 單元二 (黃色便利貼) -->
+        <section class="note-card post-yellow">
+            <div class="washi-tape tape-pattern"></div>
+            <h2><i class="fa-solid fa-star"></i> Lesson 2. 社會情緒學習SEL五大神力 (CASEL 5)</h2>
+            <p>國際CASEL組織整理的五個齒輪：</p>
+            <ul class="check-list">
+                <li><i class="fa-regular fa-heart check-icon"></i> <span class="tag"><i class="fa-solid fa-eye"></i> 自我覺察</span> 知道自己現在的心情。<br><span class="highlight-text">(例：覺察到自己考不好，現在覺得很丟臉又生氣)</span></li>
+                <li><i class="fa-regular fa-heart check-icon"></i> <span class="tag"><i class="fa-solid fa-anchor"></i> 自我管理</span> 能控制衝動，踩煞車。<br><span class="highlight-text">(例：生氣時不撕考卷，而是先深呼吸)</span></li>
+                <li><i class="fa-regular fa-heart check-icon"></i> <span class="tag"><i class="fa-solid fa-people-arrows"></i> 社會覺察</span> 換位思考，理解他人。<br><span class="highlight-text">(例：發現同學一直低頭，猜想他可能很難過)</span></li>
+                <li><i class="fa-regular fa-heart check-icon"></i> <span class="tag"><i class="fa-solid fa-comments"></i> 人際技巧</span> 溝通、合作與拒絕。<br><span class="highlight-text">(例：勇敢對插隊的人說請排隊，而不是直接凸==凸)</span></li>
+                <li><i class="fa-regular fa-heart check-icon"></i> <span class="tag"><i class="fa-solid fa-lightbulb"></i> 負責任決策</span> 做出聰明的好選擇。<br><span class="highlight-text">(例：雖然想玩手遊，但決定先寫完功課再玩)</span></li>
+            </ul>
+
+            <!-- 互動小練習 1：心理測驗 -->
+            <div class="interactive-box">
+                <div class="interactive-title"><i class="fa-solid fa-gamepad"></i> 【想一響】我的社會情緒學習SEL神力是什麼？</div>
+                <p>遇到朋友突然不理你，你的第一反應是？（點擊按鈕）</p>
+                <button class="quiz-btn" onclick="showQuizResult('A')">A. 觀察自己是不是有點受傷</button>
+                <button class="quiz-btn" onclick="showQuizResult('B')">B. 先深呼吸，不讓自己亂發脾氣</button>
+                <button class="quiz-btn" onclick="showQuizResult('C')">C. 想想他今天是不是遇到什麼衰事</button>
+                <button class="quiz-btn" onclick="showQuizResult('D')">D. 直接走過去溫柔地問他怎麼了</button>
+                <div id="quiz-result"></div>
+            </div>
+        </section>
+
+        <!-- 單元三 (藍色便利貼) -->
+        <section class="note-card post-blue">
+            <div class="washi-tape tape-blue"></div>
+            <h2><i class="fa-solid fa-toolbox"></i> Lesson 3. 實作工具箱</h2>
+            
+            <h3><i class="fa-solid fa-ruler-combined"></i> RULER 情緒調節法</h3>
+            <p>耶魯大學研發的最強情緒急救包：</p>
+            <ol>
+                <li><strong>Recognise(辨別)</strong>：發現同學在座位上掉眼淚。</li>
+                <li><strong>Understand(理解)</strong>：問他「發生什麼事了？」</li>
+                <li><strong>Label(標記)</strong>：<span class="magic-highlight">魔法咒語：Name it to tame it (命名即轉移)！</span> 引導他說出「我覺得很委屈」。</li>
+                <li><strong>Express(表達)</strong>：陪他把委屈哭出來或寫下來。</li>
+                <li><strong>Regulate(調節)</strong>：一起喝口水，散散步平復心情。</li>
+            </ol>
+
+            <!-- 互動小練習 2：情緒電量計 -->
+            <div class="interactive-box" style="background: #F1F8E9;">
+                <div class="interactive-title"><i class="fa-solid fa-battery-half"></i> 【互動圖解】情緒電量計 (Mood Meter)</div>
+                <p>你現在的心情在哪個顏色？（點擊方塊看看）</p>
+                <div class="mood-meter">
+                    <div class="mood-zone mood-red" onclick="showMoodDesc('red')"><i class="fa-solid fa-bolt"></i>高能量<br>不愉快</div>
+                    <div class="mood-zone mood-yellow" onclick="showMoodDesc('yellow')"><i class="fa-solid fa-sun"></i>高能量<br>愉快</div>
+                    <div class="mood-zone mood-blue" onclick="showMoodDesc('blue')"><i class="fa-solid fa-cloud-showers-heavy"></i>低能量<br>不愉快</div>
+                    <div class="mood-zone mood-green" onclick="showMoodDesc('green')"><i class="fa-solid fa-leaf"></i>低能量<br>愉快</div>
+                </div>
+                <div id="mood-desc">點擊上方顏色，看看你現在的情緒狀態！</div>
+            </div>
+
+            <h3><i class="fa-solid fa-hand-paper"></i> 突發大爆炸怎麼辦？STOP 策略</h3>
+            <p><strong>S</strong>elf-aware(發現快爆炸) ➜ <strong>T</strong>ake breath(深呼吸) ➜ <strong>O</strong>ffer butterfly hug(<span class="magic-highlight">蝴蝶擁抱法🦋</span>，交叉拍雙肩) ➜ <strong>P</strong>ractice reappraisal(轉念思考：他可能不是故意的)。</p>
+        </section>
+
+        <!-- 單元四 (紫色便利貼) -->
+        <section class="note-card post-purple">
+            <div class="washi-tape tape-dot"></div>
+            <h2><i class="fa-solid fa-brain"></i> Lesson 4. 腦科學 ＆ 說故事的魔力</h2>
+            
+            <h3><i class="fa-solid fa-hand-fist"></i> 丹·席格的「大腦手部模型」</h3>
+            <p>跟學生解釋大腦最好的方法，就是用我們的手！</p>
+            <ul>
+                <li><i class="fa-solid fa-thumbs-down" style="color:#D32F2F;"></i> <strong>大拇指（杏仁核）：</strong> 負責警報與情緒。當我們生氣時，就像拇指被點燃了！這叫「走快速高速公路」。</li>
+                <li><i class="fa-solid fa-hand" style="color:#1976D2;"></i> <strong>四根手指（前額葉）：</strong> 負責理智與思考。平常手指會蓋住拇指（理性控制情緒），但爆炸時就會<span class="magic-highlight">「掀開蓋子 (Flip your lid)」</span>，理智線斷掉！</li>
+            </ul>
+
+            <!-- 互動小練習 3：深呼吸圈圈 (附音效) -->
+            <div class="interactive-box">
+                <div class="interactive-title"><i class="fa-solid fa-wind"></i> 【紓壓神器】召喚前額葉的魔法呼吸</div>
+                <p>當「蓋子被掀開」時，跟著頌缽音效深呼吸來啟動副交感神經！</p>
+                <div class="breath-wrapper">
+                    <div class="breath-circle" id="breath-circle"><i class="fa-solid fa-lungs"></i></div>
+                    <div class="breath-text" id="breath-text">準備好了嗎？</div>
+                </div>
+                <button class="btn-start-breath" onclick="startBreathing()"><i class="fa-solid fa-play"></i> 開啟療癒音效並深呼吸</button>
+            </div>
+
+            <h3><i class="fa-solid fa-flask"></i> 故事會分泌魔法化學物質！</h3>
+            <p><strong>皮質醇</strong>(危機感/專注) ＋ <strong>多巴胺</strong>(期待/動力) ＋ <span class="magic-highlight"><strong>催產素</strong>(共鳴/信任/愛)</span>。善用說故事，能把學生的心緊緊抓住！</p>
+        </section>
+
+        <!-- 單元五 (白色手帳風) -->
+        <section class="note-card post-white">
+            <div class="washi-tape tape-yellow"></div>
+            <h2><i class="fa-solid fa-chalkboard-user"></i> Lesson 5. 班級魔法實踐篇</h2>
+            
+            <ul class="check-list">
+                <li><i class="fa-regular fa-heart check-icon"></i> <strong>每日迎賓 (Morning Greeting)：</strong> 在門口溫柔叫出名字，擊掌或碰拳！</li>
+                <li><i class="fa-regular fa-heart check-icon"></i> <strong>2 × 10 策略：</strong> 對特定學生「每天聊非課業話題 2 分鐘，連續 10 天」，信任感狂飆！</li>
+                <li><i class="fa-regular fa-heart check-icon"></i> <strong>非暴力溝通：</strong> 放下愛指責的「豺狼語言」，改用表達需要與感受的「長頸鹿語言」。（註：長頸鹿是陸地上心臟最大、視野最高的動物。象徵著廣闊的胸襟、同理心與高瞻遠矚的視野。長頸鹿語言不帶批評、指責，而是從心出發，專注於聆聽自己與他人的感受和需要。）</li>
+                <li><i class="fa-regular fa-heart check-icon"></i> <strong>感恩罐 (Gratitude Jar)：</strong> 週末讓大家寫下一件感恩的小事丟進罐子，月底一起念出來，大腦會分泌快樂荷爾蒙！</li>
+            </ul>
+
+            <!-- 互動小練習 4：翻轉卡片 -->
+            <div class="interactive-box" style="background: #FFF3E0;">
+                <div class="interactive-title"><i class="fa-solid fa-rotate"></i> 【情境卡牌】這是哪種大腦反應？（點擊翻面）</div>
+                <div class="cards-container">
+                    <div class="flip-card" onclick="this.classList.toggle('flipped')">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front">
+                                <i class="fa-solid fa-poo-storm"></i>
+                                <p>同學撞到我，<br>我立刻一拳打過去！</p>
+                            </div>
+                            <div class="flip-card-back">
+                                <i class="fa-solid fa-fire"></i> 掀開大腦蓋子！<br>（杏仁核綁架，充滿衝動與危機感）
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flip-card" onclick="this.classList.toggle('flipped')">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front">
+                                <i class="fa-solid fa-face-flushed"></i>
+                                <p>很生氣，但先深呼吸<br>告訴老師我被撞了。</p>
+                            </div>
+                            <div class="flip-card-back">
+                                <i class="fa-solid fa-brain"></i> 前額葉蓋好蓋子！<br>（走思維小路，成功踩煞車做出好決策）
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 單元六 (綠色總結) -->
+        <section class="note-card post-green">
+            <div class="washi-tape tape-pattern"></div>
+            <h2><i class="fa-solid fa-list-check"></i> Lesson 6. 給老師的 Daily 救生包</h2>
+            <ul>
+                <li><strong><i class="fa-solid fa-house-chimney"></i> 建立安全環境：</strong> 讓教室變成一個允許犯錯、有歸屬感的避風港。</li>
+                <li><strong><i class="fa-solid fa-mug-hot"></i> 絕對要自我照護：</strong> 每天給自己留點時間喝茶、追劇。<span class="magic-highlight">這絕對不是自私，這是維持教育熱情的燃料！</span></li>
+                <li><strong><i class="fa-solid fa-hand-holding-heart"></i> 自我慈悲 (Self-Compassion)：</strong> 當教學遇到挫折時，像對待好朋友一樣溫柔地對待自己，告訴自己「我已經盡力了，沒關係的」。</li>
+                <li><strong><i class="fa-solid fa-puzzle-piece"></i> 融入生活：</strong> SEL 不是多出來的填鴨功課，它是師生互動的呼吸節奏。</li>
+                <li><strong><i class="fa-solid fa-hands-holding-circle"></i> 擁抱所有情緒：</strong> <span class="magic-highlight">情緒沒有對錯！</span>難過、生氣、快樂都一樣重要，全部都要好好接住喔！</li>
+            </ul>
+        </section>
+
+    </main>
+
+    <!-- 吉祥物與隱藏彩蛋 -->
+    <div id="mascot-container">
+        <div id="speech-bubble"><i class="fa-solid fa-heart-circle-check"></i> 被你發現了！滿滿愛心送給你！</div>
+        <!-- 請確認同資料夾下有 image/LiyuChillGuy.svg -->
+        <img src="image/LiyuChillGuy.svg" alt="吉祥物 鯉魚秋老虎" id="mascot" draggable="false">
+    </div>
+
+    <!-- 底部版權區 -->
+    <footer>
+        <a href="https://www.facebook.com/happyliyuchilltiger/" target="_blank" class="social-link">
+            <i class="fa-brands fa-facebook"></i> 快樂鯉魚秋老虎
+        </a>
+        <p>Copyright &copy; Liyuchiutiger Gongminshen</p>
+        <p style="font-size: 0.85rem; margin-top: 5px;"><i class="fa-solid fa-circle-info"></i> 有快樂的老師，才有快樂的學生</p>
+    </footer>
+
+    <script>
+        /* =========================================
+           1. 魔法螢光筆動畫 (滑動時觸發)
+        ========================================= */
+        const highlights = document.querySelectorAll('.magic-highlight');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) { entry.target.classList.add('active'); }
+            });
+        }, { threshold: 0.5 });
+        highlights.forEach(el => observer.observe(el));
+
+        /* =========================================
+           2. To-do List 打勾互動
+        ========================================= */
+        const listItems = document.querySelectorAll('.check-list li');
+        listItems.forEach(item => {
+            item.addEventListener('click', function(e) {
+                this.classList.toggle('checked');
+                createParticle(e.clientX, e.clientY, ['✨', '🌟']);
+            });
+        });
+
+        /* =========================================
+           3. 點擊畫面產生星星/愛心粒子
+        ========================================= */
+        const particles = ['💖', '✨', '🌸', '🎀', '⭐'];
+        document.addEventListener('click', function(e) {
+            // 排除按鈕或互動區塊的點擊，避免干擾
+            if(e.target.closest('button') || e.target.closest('#mascot') || e.target.closest('.mood-zone') || e.target.closest('.flip-card')) return;
+            createParticle(e.clientX, e.clientY, particles);
+        });
+
+        function createParticle(x, y, emojiArray) {
+            const particle = document.createElement('div');
+            particle.classList.add('particle');
+            particle.innerText = emojiArray[Math.floor(Math.random() * emojiArray.length)];
+            particle.style.left = (x - 10) + 'px';
+            particle.style.top = (y - 10) + 'px';
+            document.body.appendChild(particle);
+            setTimeout(() => { particle.remove(); }, 1000);
+        }
+
+        /* =========================================
+           4. 互動小練習 JS 邏輯
+        ========================================= */
+        
+        // (1) SEL 超能力測驗
+        function showQuizResult(ans) {
+            const res = document.getElementById('quiz-result');
+            if(ans === 'A') res.innerHTML = "<i class='fa-solid fa-eye'></i> 你的超能力是【自我覺察】！你很懂得傾聽內心的聲音。";
+            if(ans === 'B') res.innerHTML = "<i class='fa-solid fa-shield-halved'></i> 你的超能力是【自我管理】！你是冷靜踩煞車的高手。";
+            if(ans === 'C') res.innerHTML = "<i class='fa-solid fa-people-arrows'></i> 你的超能力是【社會覺察】！你擁有超強的同理心天線。";
+            if(ans === 'D') res.innerHTML = "<i class='fa-solid fa-comments'></i> 你的超能力是【人際技巧】！你是建立溫暖連結的橋樑。";
+            res.style.animation = "neonShake 0.5s";
+            setTimeout(()=> res.style.animation = "", 500);
+        }
+
+        // (2) 情緒電量計
+        function showMoodDesc(color) {
+            const desc = document.getElementById('mood-desc');
+            if(color === 'red') desc.innerHTML = "<span style='color:#C62828'><i class='fa-solid fa-bolt'></i> 【紅色區】生氣、恐懼、焦慮。</span><br>這時候你需要：深呼吸、離開現場冷靜一下。";
+            if(color === 'yellow') desc.innerHTML = "<span style='color:#F57F17'><i class='fa-solid fa-sun'></i> 【黃色區】興奮、開心、充滿活力。</span><br>這時候你需要：盡情探索、創意發想、分享喜悅！";
+            if(color === 'blue') desc.innerHTML = "<span style='color:#0277BD'><i class='fa-solid fa-cloud-showers-heavy'></i> 【藍色區】悲傷、沮喪、疲憊。</span><br>這時候你需要：給自己一個擁抱、好好休息、找人聊聊。";
+            if(color === 'green') desc.innerHTML = "<span style='color:#2E7D32'><i class='fa-solid fa-leaf'></i> 【綠色區】平靜、放鬆、滿足。</span><br>這時候你需要：享受當下、專注學習、寫感恩日記。";
+        }
+
+        /* =========================================
+           5. Web Audio API 療癒音效 (深呼吸引導)
+        ========================================= */
+        let audioCtx;
+        function playChime(freq1, freq2) {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+            if (audioCtx.state === 'suspended') { audioCtx.resume(); }
+
+            function createTone(freq) {
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'sine'; // 柔和的波形，類似頌缽
+                osc.frequency.value = freq;
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start();
+                gain.gain.setValueAtTime(0.3, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 3.5);
+                osc.stop(audioCtx.currentTime + 3.5);
+            }
+            createTone(freq1);
+            if (freq2) createTone(freq2);
+        }
+
+        let isBreathing = false;
+        function startBreathing() {
+            if(isBreathing) return;
+            isBreathing = true;
+            const circle = document.getElementById('breath-circle');
+            const text = document.getElementById('breath-text');
+            const btn = document.querySelector('.btn-start-breath');
+            
+            btn.style.opacity = '0.5';
+            btn.innerText = "呼吸魔法進行中...";
+            
+            // 1. 吸氣 (音效: 漸升的溫暖和弦)
+            playChime(523.25, 659.25); // C5, E5
+            text.innerText = "吸氣...";
+            circle.style.transform = "scale(1.8)";
+            circle.style.background = "linear-gradient(135deg, #FFE082, #FFAB91)";
+            
+            // 2. 憋氣 (音效: 穩定的單音)
+            setTimeout(() => {
+                playChime(587.33); // D5
+                text.innerText = "憋氣...";
+            }, 4000);
+
+            // 3. 吐氣 (音效: 沉穩落下的和弦)
+            setTimeout(() => {
+                playChime(440, 523.25); // A4, C5
+                text.innerText = "慢慢吐氣...";
+                circle.style.transform = "scale(1)";
+                circle.style.background = "linear-gradient(135deg, #A5D6A7, #81D4FA)";
+            }, 7000);
+
+            // 4. 結束 (音效: 圓滿的大三和弦)
+            setTimeout(() => {
+                playChime(523.25, 659.25, 783.99); // C5, E5, G5
+                text.innerHTML = "<i class='fa-solid fa-check'></i> 超棒！前額葉回來了！";
+                btn.style.opacity = '1';
+                btn.innerHTML = "<i class='fa-solid fa-play'></i> 再做一次深呼吸";
+                isBreathing = false;
+            }, 11000);
+        }
+
+        /* =========================================
+           6. 吉祥物拖曳 & 連續點擊彩蛋
+        ========================================= */
+        const mascotContainer = document.getElementById('mascot-container');
+        const mascot = document.getElementById('mascot');
+        const bubble = document.getElementById('speech-bubble');
+        
+        let isDragging = false;
+        let currentX, currentY, initialX, initialY;
+        let xOffset = 0, yOffset = 0;
+        let clickCount = 0, clickTimer, startPosX, startPosY;
+
+        mascot.addEventListener('mousedown', dragStart);
+        document.addEventListener('mousemove', drag);
+        document.addEventListener('mouseup', dragEnd);
+
+        mascot.addEventListener('touchstart', dragStart, {passive: false});
+        document.addEventListener('touchmove', drag, {passive: false});
+        document.addEventListener('touchend', dragEnd);
+
+        function dragStart(e) {
+            if (e.type === 'touchstart') {
+                initialX = e.touches[0].clientX - xOffset;
+                initialY = e.touches[0].clientY - yOffset;
+                startPosX = e.touches[0].clientX;
+                startPosY = e.touches[0].clientY;
+            } else {
+                initialX = e.clientX - xOffset;
+                initialY = e.clientY - yOffset;
+                startPosX = e.clientX;
+                startPosY = e.clientY;
+            }
+            if (e.target === mascot) isDragging = true;
+        }
+
+        function drag(e) {
+            if (isDragging) {
+                e.preventDefault();
+                if (e.type === 'touchmove') {
+                    currentX = e.touches[0].clientX - initialX;
+                    currentY = e.touches[0].clientY - initialY;
+                } else {
+                    currentX = e.clientX - initialX;
+                    currentY = e.clientY - initialY;
+                }
+                xOffset = currentX;
+                yOffset = currentY;
+                setTranslate(currentX, currentY, mascotContainer);
+            }
+        }
+
+        function setTranslate(xPos, yPos, el) { el.style.transform = `translate3d(${xPos}px, ${yPos}px, 0)`; }
+
+        function dragEnd(e) {
+            initialX = currentX;
+            initialY = currentY;
+            isDragging = false;
+
+            let endPosX = e.type === 'touchend' ? (e.changedTouches[0]?.clientX || startPosX) : e.clientX;
+            let endPosY = e.type === 'touchend' ? (e.changedTouches[0]?.clientY || startPosY) : e.clientY;
+            let dist = Math.sqrt(Math.pow(endPosX - startPosX, 2) + Math.pow(endPosY - startPosY, 2));
+            
+            if (dist < 5 && e.target === mascot) { handleMascotClick(); }
+        }
+
+        function handleMascotClick() {
+            clickCount++;
+            clearTimeout(clickTimer);
+            createParticle(startPosX, startPosY, ['💦', '✨', '🐯']);
+
+            if (clickCount >= 3) {
+                bubble.classList.add('show');
+                triggerHeartRain();
+                
+                // 播放彩蛋音效
+                if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                if (audioCtx.state === 'suspended') audioCtx.resume();
+                playChime(659.25, 783.99); // 輕快的彩蛋音
+                
+                clickCount = 0; 
+                setTimeout(() => { bubble.classList.remove('show'); }, 3000);
+            } else {
+                clickTimer = setTimeout(() => { clickCount = 0; }, 1000);
+            }
+        }
+
+        function triggerHeartRain() {
+            for(let i=0; i<45; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.innerHTML = ['<i class="fa-solid fa-heart" style="color:#FF4081;"></i>',
+                                       '<i class="fa-solid fa-star" style="color:#FFD54F;"></i>',
+                                       '<i class="fa-solid fa-spa" style="color:#81C784;"></i>',
+                                       '✨','🐯'][Math.floor(Math.random()*5)];
+                    heart.style.position = 'fixed';
+                    heart.style.left = Math.random() * window.innerWidth + 'px';
+                    heart.style.top = '-50px';
+                    heart.style.fontSize = (Math.random() * 20 + 15) + 'px';
+                    heart.style.pointerEvents = 'none';
+                    heart.style.zIndex = '9999';
+                    heart.style.transition = 'all 2.5s cubic-bezier(0.25, 0.46, 0.45, 0.94)';
+                    document.body.appendChild(heart);
+
+                    setTimeout(() => {
+                        heart.style.top = window.innerHeight + 50 + 'px';
+                        heart.style.transform = `rotate(${Math.random() * 360}deg) translateX(${Math.random() * 100 - 50}px)`;
+                    }, 50);
+
+                    setTimeout(() => { heart.remove(); }, 2500);
+                }, i * 60); 
+            }
+        }
+    </script>
+</body>
+</html>
